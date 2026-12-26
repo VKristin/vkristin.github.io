@@ -1,0 +1,227 @@
+dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(90vw,1000px);
+  max-height: 90vh;
+  overflow: visible;
+}
+
+dialog::backdrop {
+  background: #071b16da;
+}
+
+dialog img {
+  max-height: 86vh;
+  width: auto;
+  max-width: 90vw;
+  object-fit: contain;
+}
+
+.gallery-close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+}
+
+#contact-dialog {
+  width: min(470px,calc(100% - 30px));
+  max-height: calc(100dvh - 30px);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 24px;
+  overflow: auto;
+  box-shadow: 0 25px 90px #071b1670;
+}
+
+.contact-dialog-inner {
+  position: relative;
+  padding: 34px;
+}
+
+.contact-dialog-inner h2 {
+  font-size: 34px;
+  line-height: 1.1;
+  padding-right: 28px;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  background: var(--sage);
+  color: var(--ink);
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+#request-summary {
+  color: var(--body);
+  margin: 16px 0 22px;
+}
+
+.messenger-options {
+  display: grid;
+  gap: 10px;
+}
+
+.messenger-options a,.messenger-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 14px 16px;
+  transition: background .2s,border-color .2s;
+}
+
+.messenger-options a:hover,.messenger-options button:hover {
+  background: var(--sage);
+  border-color: #9aaf95;
+}
+
+#max-instructions {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+#max-instructions p {
+  margin: 0 0 12px;
+}
+
+#request-message {
+  width: 100%;
+  resize: vertical;
+  min-height: 94px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 10px;
+  font: 13px/1.5 var(--sans);
+  margin-bottom: 8px;
+}
+
+#copy-status {
+  font-size: 12px;
+  min-height: 20px;
+  margin-top: 10px!important;
+  color: #386a4a;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+/* Practice descriptions are long-form reading surfaces. */
+#practice-dialog {
+  width: min(760px, calc(100% - 36px));
+  max-width: none;
+  max-height: min(88dvh, 800px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 25px 90px #071b1670;
+}
+
+#practice-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+html:has(#practice-dialog[open]) { overflow: hidden; }
+
+.practice-dialog-header {
+  position: relative;
+  padding: 26px 72px 22px 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.practice-dialog-header h2 {
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+
+.practice-dialog-header .dialog-close { top: 22px; right: 22px; width: 44px; height: 44px; }
+.practice-dialog-header h2:focus { outline: none; }
+
+.practice-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 30px 30px;
+}
+
+.practice-dialog-body .practice-description {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.practice-dialog-body .practice-description h4 {
+  font-size: 17px;
+  color: var(--ink);
+  margin: 25px 0 10px;
+}
+
+.practice-dialog-body .practice-description li::marker { color: #798d58; }
+.practice-dialog-body .practice-caution { background: #e9e6d7; color: var(--body); border-color: #a78c5c; font-size: 14px; }
+
+.practice-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 30px;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+.practice-dialog-footer > span { font-size: 14px; white-space: nowrap; }
+.practice-dialog-footer .button { white-space: normal; }
+
+@media (max-width: 720px) {
+  #practice-dialog {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .practice-dialog-header { padding: max(18px, env(safe-area-inset-top)) 62px 16px 18px; }
+  .practice-dialog-header h2 { font-size: 23px; }
+  .practice-dialog-header .dialog-close { top: max(12px, env(safe-area-inset-top)); right: 12px; }
+  .practice-dialog-body { padding: 20px 18px 26px; }
+  .practice-dialog-body .practice-description { font-size: 15px; }
+  .practice-dialog-footer { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 18px max(12px, env(safe-area-inset-bottom)); }
+  .practice-dialog-footer > span { text-align: center; }
+  .practice-dialog-footer .button { width: 100%; min-height: 48px; }
+}

@@ -1,0 +1,69 @@
+.section {
+  padding-block: 94px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: .9fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.about-image {
+  height: 420px;
+  position: relative;
+  background: var(--sage);
+  border-radius: 4px 140px 4px 4px;
+  overflow: hidden;
+}
+
+.about-image img {
+  object-position: center 32%;
+}
+
+.image-label {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: var(--paper);
+  padding: 8px 15px;
+  font-size: 12px;
+}
+
+.about h2,h2 {
+  font-size: clamp(42px,4.7vw,65px);
+}
+
+.about-copy p:not(.eyebrow) {
+  color: var(--body);
+  max-width: 510px;
+}
+
+.body-large {
+  font-size: 21px;
+  line-height: 1.55;
+  margin: 25px 0 16px;
+}
+
+.about-copy .text-link {
+  margin-top: 14px;
+}
+
+.about-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  aspect-ratio: 1.24;
+  gap: 8px;
+  min-width: 0;
+}
+.about-photos .gallery-item {
+  height: auto;
+  min-height: 0;
+  border-radius: 12px;
+}
+.about-photos .gallery-item:first-child {
+  grid-row: span 2;
+}
+.about-photos .gallery-item:last-child { grid-column: auto; height: auto; }
+.about-photos img { position: absolute; inset: 0; object-position: center 20%; }

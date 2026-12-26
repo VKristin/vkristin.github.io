@@ -1,0 +1,260 @@
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: 250;
+  font-display: block;
+  src: url('../assets/icons/material-symbols-rounded-light.woff2') format('woff2');
+}
+
+:root {
+  --paper: #e8efdf;
+  --white: #f0f5e8;
+  --ink: #173c32;
+  --body: #3e4a40;
+  --sage: #d8e5d0;
+  --sand: #eae0d0;
+  --gold: #b89462;
+  --line: #bfcfb6;
+  --serif: Georgia,'Times New Roman',serif;
+  --sans: 'Segoe UI',Arial,sans-serif;
+  --shadow: 0 18px 45px #16382b13;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 94px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,input {
+  font: inherit;
+}
+
+button,a,input,summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1200px,calc(100% - 80px));
+  margin-inline: auto;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #e8efdff2;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .03em;
+  margin-top: 4px;
+  color: #627065;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font: 17px var(--serif);
+  letter-spacing: -2px;
+}
+
+.monogram span {
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  color: var(--gold);
+  font: 14px var(--sans);
+  background: transparent;
+  padding: 0;
+}
+
+.header nav {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.header nav a:hover,.text-link:hover {
+  color: #987343;
+}
+
+.button {
+  background: var(--ink);
+  color: var(--white);
+  border: 1px solid transparent;
+  padding: 15px 23px;
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background .25s,transform .25s,box-shadow .25s;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: #285447;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px #15382b22;
+}
+
+.button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.button.small {
+  padding: 10px 17px;
+  font-size: 13px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 650;
+  margin: 0 0 20px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  margin: 0;
+}
+
+em {
+  font-weight: 400;
+  color: #536e48;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 4px;
+  transition: color .2s;
+}
+
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded';
+  font-weight: 250;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+  text-align: center;
+  vertical-align: middle;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1);
+}
+
+details[open] summary .material-symbols-rounded {
+  transform: rotate(180deg);
+}
+
+.button:hover:not(:disabled) .material-symbols-rounded, .plan-button:hover .material-symbols-rounded, .round-link:hover .material-symbols-rounded {
+  transform: scale(1.08);
+}
+
+.contact-buttons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
