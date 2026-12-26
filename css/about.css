@@ -39,6 +39,21 @@
   max-width: 510px;
 }
 
+.about-copy h2 {
+  font-size: clamp(32px, 3.7vw, 49px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.about-copy .about-signature {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: italic 23px/1.35 var(--serif);
+  color: var(--ink);
+  margin: 20px 0 8px;
+}
+
 .body-large {
   font-size: 21px;
   line-height: 1.55;
