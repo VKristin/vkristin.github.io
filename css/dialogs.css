@@ -192,6 +192,7 @@ html:has(#practice-dialog[open]) { overflow: hidden; }
 }
 
 .practice-dialog-body .practice-description li::marker { color: #798d58; }
+.practice-dialog-body .practice-description ul + ul { border-top-color: var(--line); }
 .practice-dialog-body .practice-caution { background: #e9e6d7; color: var(--body); border-color: #a78c5c; font-size: 14px; }
 
 .practice-dialog-footer {
