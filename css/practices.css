@@ -191,6 +191,7 @@ summary::-webkit-details-marker {
 .practice-description p { margin: 0 0 12px; }
 .practice-description h4 { margin: 22px 0 9px; font-size: 14px; color: #d8c49b; font-weight: 600; }
 .practice-description ul { margin: 0 0 14px; padding-left: 19px; }
+.practice-description ul + ul { margin-top: 28px; }
 .practice-description li { margin-bottom: 8px; }
 .practice-description li::marker { color: #d5df9f; }
 .practice-description .practice-caution { padding: 12px; margin: 16px 0 0; border-left: 2px solid #d8c49b; background: #ffffff08; font-size: 12px; }
