@@ -6,6 +6,7 @@
 .practices .section-heading > p { color: #cbd9c7; }
 .practices .section-heading h2 em { color: #d5df9f; }
 .practices .eyebrow { display: flex; align-items: center; gap: 8px; color: #d8c49b; }
+.catalog-duration { margin: 12px 0 0; font-size: 15px; color: #d8c49b; line-height: 1.5; }
 
 .section-heading {
   display: flex;
