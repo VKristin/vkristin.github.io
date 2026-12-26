@@ -65,12 +65,12 @@
 .card-images .photo-tile:nth-child(2) { border-top-right-radius: 13px; }
 .card-images .tile-upper-focus img { object-position: center 25%; }
 .card-images .tile-lower-focus img { object-position: center 65%; }
+.card-images .tile-meditation-focus img { object-position: center 85%; }
 
 .design-collage {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
 }
-.design-collage .photo-tile:first-child { grid-row: span 2; }
 .design-collage .photo-tile { background: var(--paper); color: var(--ink); }
 .design-collage .photo-tile-diagram img { padding: 5px; }
 .rule-logo-tile img { padding: 12px; mix-blend-mode: multiply; }
