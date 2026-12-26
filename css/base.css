@@ -117,7 +117,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible {
   border: 1px solid var(--gold);
   border-radius: 50%;
   font: 17px var(--serif);
-  letter-spacing: -2px;
+  letter-spacing: -1px;
 }
 
 .monogram span {
