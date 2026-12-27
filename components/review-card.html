@@ -1,0 +1,11 @@
+<article class="review-card">
+  <header class="review-card-header">
+    <h3>{{author}}</h3>
+    {{date}}
+  </header>
+  <blockquote class="review-preview" id="review-text-{{id}}"><div class="review-text">{{paragraphs}}</div></blockquote>
+  <footer class="review-card-footer">
+    <button type="button" class="review-read" data-review="{{id}}" aria-label="Читать отзыв полностью: {{author}}" aria-expanded="false" aria-controls="review-text-{{id}}" hidden>Читать полностью</button>
+    {{source}}
+  </footer>
+</article>

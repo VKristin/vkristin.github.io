@@ -87,51 +87,33 @@
 .carousel-item img { width: 100%; height: 100%; object-fit: cover; }
 .certificate-carousel button.carousel-item { cursor: zoom-in; }
 .certificate-carousel .carousel-item img { object-fit: contain; padding: 10px; }
+.certificate-carousel .carousel-track {
+  display: flex;
+  align-items: flex-start;
+  --certificate-height: 340px;
+}
+.certificate-carousel .carousel-item {
+  flex: 0 0 auto;
+  width: auto;
+  height: var(--certificate-height);
+  aspect-ratio: var(--certificate-ratio, .707);
+}
 .guest-carousel .carousel-track { grid-auto-columns: calc((100% - 24px) / 3); }
 .guest-carousel .guest-portrait img { object-position: center 60%; }
+.guest-carousel .guest-collage img { object-fit: contain; }
 
 @media (max-width: 1020px) {
   .carousel-track { grid-auto-columns: calc((100% - 24px) / 3); }
   .guest-carousel .carousel-track { grid-auto-columns: calc((100% - 12px) / 2); }
 }
 @media (max-width: 720px) {
+  .certificate-carousel .carousel-track { --certificate-height: 240px; }
   .certificates { margin-top: 48px; }
   .carousel { gap: 18px 8px; }
   .carousel .section-heading h2 { font-size: clamp(28px, 7.8vw, 42px); }
   .carousel-actions { gap: 5px; }
   .carousel-track { grid-auto-columns: 76%; }
   .guest-carousel .carousel-track { grid-auto-columns: 83%; }
-}
-
-.reviews {
-  background: var(--sage);
-}
-
-.reviews-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
-}
-
-.review-panel {
-  border-left: 1px solid #96a38c;
-  padding-left: 40px;
-}
-
-.quote-mark {
-  font: 72px/.65 var(--serif);
-  color: var(--gold);
-  display: block;
-}
-
-.review-panel p {
-  font: 27px/1.35 var(--serif);
-  margin: 10px 0 18px;
-}
-
-.review-panel small {
-  color: #687568;
 }
 
 .faq {
@@ -153,3 +135,7 @@
   color: var(--body);
   margin: 12px 0 0;
 }
+.faq-list ul { margin: 12px 0 0; padding-left: 21px; color: var(--body); }
+.faq-list li + li { margin-top: 8px; }
+.faq-link { text-decoration: underline; text-decoration-color: #987343; text-underline-offset: 3px; }
+.faq-link:hover { color: #70572b; }

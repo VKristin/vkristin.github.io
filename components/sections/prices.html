@@ -1,0 +1,39 @@
+<section id="prices" class="section container">
+        <div class="combo reveal">
+          <div class="combo-intro">
+            <p class="eyebrow"><span class="dot"></span> Индивидуальный формат</p>
+            <h2>Соберите свой<br><em>комбо-приём.</em></h2>
+            <p>Выберите услуги, которые откликнулись, и объедините их в одну индивидуальную встречу.</p>
+            <dl class="combo-formats">
+              <div><dt>{{minimumMinutes}} минут</dt><dd>Минимальный приём</dd></div>
+              <div><dt>2 часа</dt><dd>Рекомендуемый формат</dd></div>
+            </dl>
+            <p class="combo-price-note">Время и стоимость суммируются по выбранным услугам.</p>
+          </div>
+          <div class="combo-controls" id="combo-builder" data-minimum-minutes="{{minimumMinutes}}">
+            <h3 class="builder-title">Выберите услуги и длительность</h3>
+            <p class="builder-instruction">Выберите длительность. Повторное нажатие отменяет выбор.</p>
+            <dl class="combo-tariffs" aria-label="Стоимость по длительности">
+              {{tariffs}}
+            </dl>
+            <div class="service-list">
+              {{serviceChoices}}
+            </div>
+            <div class="combo-summary" aria-live="polite" aria-atomic="true">
+              <div class="combo-summary-row"><span>Продолжительность</span><strong id="combo-duration">0 минут</strong></div>
+              <div class="combo-summary-row combo-summary-price"><span>Стоимость приёма</span><strong id="combo-price">0 &#8381;</strong></div>
+            </div>
+            <button id="combo-contact" class="button light wide" type="button" disabled>Записаться на приём <span class="material-symbols-rounded" aria-hidden="true">calendar_month</span></button>
+            <p class="combo-hint" id="combo-hint">Выберите услугу и длительность, чтобы записаться.</p>
+            <noscript><p class="combo-hint">Для автоматического расчёта включите JavaScript или свяжитесь с Оксаной в разделе контактов.</p></noscript>
+          </div>
+          <aside class="combo-subscription" aria-labelledby="combo-subscription-title">
+            <div>
+              <p class="combo-subscription-label">Для регулярных встреч</p>
+              <h3 id="combo-subscription-title">Абонементы выгоднее разовых встреч</h3>
+              <p>4 или 8 занятий по 90 минут или 2 часа. Выберите удобный формат в разделе абонементов.</p>
+            </div>
+            <a href="#subscriptions" class="button subscription-link">Подобрать абонемент <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          </aside>
+        </div>
+      </section>

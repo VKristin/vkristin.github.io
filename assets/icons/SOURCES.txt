@@ -1,0 +1,9 @@
+Telegram and WhatsApp SVGs: Simple Icons 11.15.0, CC0-1.0.
+Source: https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/
+License: SIMPLE-ICONS-LICENSE.md
+
+MAX logo by VK: https://commons.wikimedia.org/wiki/File:Max_(app)_logo.svg
+Original: https://upload.wikimedia.org/wikipedia/commons/9/9d/Max_%28app%29_logo.svg
+Marked PD-textlogo (public domain) by Wikimedia Commons.
+Brand marks are used solely to identify their respective messenger services.
+Trademark rights remain with their owners.

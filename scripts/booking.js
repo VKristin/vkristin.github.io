@@ -1,41 +1,68 @@
 (() => {
-  const practiceRows = Array.from(document.querySelectorAll('.builder-row'));
+  const builder = document.querySelector('#combo-builder');
+  const serviceRows = [...builder.querySelectorAll('.service-duration')];
   const duration = document.querySelector('#combo-duration');
+  const price = document.querySelector('#combo-price');
   const comboHint = document.querySelector('#combo-hint');
   const comboContact = document.querySelector('#combo-contact');
   let comboMessage = '';
 
-  const practices = practiceRows.map(row => ({
-    row,
-    name: row.dataset.practice,
-    checkbox: row.querySelector('.practice-checkbox')
-  }));
+  const minimumMinutes = Number(builder.dataset.minimumMinutes);
+  const currency = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
 
-  function formatDuration(hours) {
-    return `${hours} ${hours === 1 ? 'час' : 'часа'}`;
+  function plural(number, forms) {
+    const lastTwo = number % 100;
+    if (lastTwo >= 11 && lastTwo <= 14) return forms[2];
+    const last = number % 10;
+    return last === 1 ? forms[0] : last >= 2 && last <= 4 ? forms[1] : forms[2];
+  }
+
+  function formatDuration(minutes) {
+    if (!minutes) return '0 минут';
+    const hours = Math.floor(minutes / 60);
+    const remainder = minutes % 60;
+    const parts = [];
+    if (hours) parts.push(`${hours} ${plural(hours, ['час', 'часа', 'часов'])}`);
+    if (remainder) parts.push(`${remainder} ${plural(remainder, ['минута', 'минуты', 'минут'])}`);
+    return parts.join(' ');
   }
 
   function updateCombo() {
-    const selected = practices.filter(practice => practice.checkbox.checked);
-    const hours = selected.length;
+    const selected = serviceRows.map(row => {
+      const option = row.querySelector('.duration-toggle[aria-pressed="true"], input:checked');
+      const minutes = option ? Number(option.dataset.minutes ?? option.value) : 0;
+      row.classList.toggle('is-selected', minutes > 0);
+      return { name: row.dataset.name, minutes, price: option ? Number(option.dataset.price) : 0 };
+    }).filter(service => service.minutes > 0);
+    const totalMinutes = selected.reduce((sum, service) => sum + service.minutes, 0);
+    const totalPrice = selected.reduce((sum, service) => sum + service.price, 0);
 
-    practices.forEach(practice => {
-      practice.row.classList.toggle('selected', practice.checkbox.checked);
-    });
-    document.querySelectorAll('.builder-progress span').forEach((segment, index) => {
-      segment.classList.toggle('filled', index < hours);
-    });
-
-    duration.textContent = hours ? formatDuration(hours) : '0 часов';
-    comboContact.disabled = hours === 0;
-    if (hours === 0) comboHint.textContent = 'Отметьте практики, чтобы записаться.';
-    else if (hours === 1) comboHint.textContent = 'Один час — разовый приём. Добавьте ещё практику для комбо.';
-    else comboHint.textContent = 'Вы сможете выбрать удобный мессенджер для согласования времени.';
-    const services = selected.map(practice => `${practice.name} — 1 час`).join(', ');
-    comboMessage = `Здравствуйте, Оксана! Хочу обсудить ${hours === 1 ? 'разовый приём' : 'комбо-приём'} на ${formatDuration(hours)}. Выбранные практики: ${services}.`;
+    duration.textContent = formatDuration(totalMinutes);
+    price.textContent = currency.format(totalPrice);
+    comboContact.disabled = totalMinutes < minimumMinutes;
+    if (!totalMinutes) {
+      comboHint.textContent = 'Выберите услугу и длительность, чтобы записаться.';
+    } else if (totalMinutes < minimumMinutes) {
+      comboHint.textContent = `Минимальный приём — ${minimumMinutes} минут. Увеличьте длительность или добавьте услугу.`;
+    } else {
+      comboHint.textContent = 'В заявке будут указаны выбранные услуги, время и стоимость.';
+    }
+    const services = selected.map(service => `${service.name} — ${formatDuration(service.minutes)} (${currency.format(service.price)})`).join(';\n');
+    const format = selected.length === 1 ? 'приём' : 'комбо-приём';
+    comboMessage = `Здравствуйте, Оксана! Хочу записаться на ${format}.\n${services}\nИтого: ${formatDuration(totalMinutes)}, ${currency.format(totalPrice)}.`;
   }
 
-  practices.forEach(practice => practice.checkbox.addEventListener('change', updateCombo));
+  builder.addEventListener('change', updateCombo);
+  builder.addEventListener('click', event => {
+    const button = event.target.closest('.duration-toggle');
+    if (!button) return;
+    const selected = button.getAttribute('aria-pressed') === 'true';
+    button.closest('.service-duration').querySelectorAll('.duration-toggle').forEach(option => {
+      option.setAttribute('aria-pressed', String(option === button && !selected));
+    });
+    updateCombo();
+  });
+  window.addEventListener('pageshow', updateCombo);
   updateCombo();
 
   const contactDialog = document.querySelector('#contact-dialog');
@@ -56,7 +83,7 @@
   }
 
   comboContact.addEventListener('click', () => {
-    openContactDialog(comboMessage, duration.textContent);
+    openContactDialog(comboMessage, `${duration.textContent} · ${price.textContent}`);
   });
   document.querySelectorAll('[data-plan]').forEach(button => {
     button.addEventListener('click', () => {

@@ -12,8 +12,15 @@
     }
 
     function move(direction) {
-      const step = items[1].offsetLeft - items[0].offsetLeft;
-      track.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      if (!items.length) return;
+      const positions = items.map(item => item.offsetLeft - items[0].offsetLeft);
+      const target = direction > 0
+        ? positions.find(position => position > track.scrollLeft + 2)
+        : positions.slice().reverse().find(position => position < track.scrollLeft - 2);
+      track.scrollTo({
+        left: target ?? (direction > 0 ? track.scrollWidth : 0),
+        behavior: reducedMotion.matches ? 'instant' : 'smooth'
+      });
     }
 
     previous.addEventListener('click', () => move(-1));

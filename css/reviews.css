@@ -1,0 +1,45 @@
+html { scrollbar-gutter: stable; }
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-top: 36px;
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #c5b48d;
+  border-radius: 20px;
+  background: #f0f5e8;
+  color: #173c32;
+  box-shadow: 0 8px 24px #071b1610;
+}
+.review-card h3 { margin: 0; font: 400 28px/1.2 var(--serif); }
+.review-card-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; min-height: 36px; }
+.review-card time { display: block; margin-top: 7px; color: #526548; font-size: 13px; }
+.review-card blockquote { margin: 16px 0 20px; color: #354c3f; font-size: 16px; line-height: 1.7; }
+.review-card blockquote p { margin: 0 0 14px; }
+.review-card blockquote p:last-child { margin-bottom: 0; }
+.review-card .review-source { margin: 0; color: #526548; font-size: 12px; line-height: 1.6; }
+.review-card .review-source-link { display: inline-flex; align-items: center; gap: 8px; color: #173c32; text-decoration: underline; text-underline-offset: 4px; font-size: 13px; }
+.review-card .review-source-link:hover { color: #305844; }
+.review-card-footer { display: grid; grid-template-rows: 24px auto; align-content: end; justify-items: start; gap: 12px; min-height: 72px; margin-top: auto; }
+.review-card-footer .review-source { grid-row: 2; }
+.review-card-footer .review-read { grid-row: 1; }
+.review-read { color: #173c32; padding: 0; border: 0; background: transparent; font-size: 14px; line-height: 1.6; text-decoration: underline; text-underline-offset: 4px; }
+.review-read:hover { color: #305844; }
+.review-read:focus-visible,
+.review-source-link:focus-visible { outline: 2px solid #173c32; outline-offset: 4px; border-radius: 2px; }
+.review-grid.is-enhanced .review-card { height: 380px; }
+.review-grid.is-enhanced .review-preview { flex: 1; min-height: 0; overflow: hidden; }
+.review-grid.is-enhanced .review-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; max-height: 100%; }
+.review-grid.is-enhanced .review-card.is-expanded { height: auto; min-height: 380px; }
+.review-grid.is-enhanced .is-expanded .review-preview { flex: none; overflow: visible; }
+.review-grid.is-enhanced .is-expanded .review-text { display: block; -webkit-line-clamp: unset; line-clamp: unset; max-height: none; overflow: visible; }
+@media (max-width: 720px) {
+  .review-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 26px; }
+  .review-card { padding: 24px; }
+}

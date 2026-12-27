@@ -1,10 +1,13 @@
 .contacts {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
 }
 
+.contacts h2 em { color: #536e48; }
+.contacts a:focus-visible { outline-color: var(--ink); }
+
 .contacts .section-heading>p {
-  color: #d8e1d7;
+  color: #465649;
 }
 
 .contact-grid {
@@ -22,7 +25,7 @@
   display: block;
   font: 33px var(--serif);
   margin-top: 15px;
-  color: #e9d2ac;
+  color: var(--ink);
 }
 
 .contact-buttons {
@@ -33,40 +36,50 @@
 }
 
 .contact-buttons a {
-  border: 1px solid #ffffff45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #f0f5e8;
+  border: 1px solid var(--ink);
+  min-height: 44px;
   padding: 8px 13px;
-  border-radius: 4px;
+  border-radius: 999px;
   font-size: 13px;
 }
 
 .contact-buttons a:hover {
-  background: #ffffff20;
+  background: #305844;
 }
 
 .second-phone {
   margin-top: 22px;
 }
 
-.muted {
+.contacts .second-phone { font-size: 26px; color: #465649; }
+
+.contacts .muted {
   font-size: 13px;
-  color: #c9d3c7;
+  color: #526548;
   margin-top: 5px;
 }
 
 .contact-info hr {
   border: 0;
-  border-top: 1px solid #ffffff30;
+  border-top: 1px solid #b8c7ae;
   margin: 24px 0;
 }
 
 .contact-info p {
-  color: #d8e1d7;
+  color: #465649;
 }
 
 .map {
   position: relative;
   min-height: 430px;
-  border-radius: 4px;
+  border-radius: 24px;
+  border: 1px solid #bdcbb2;
+  box-shadow: 0 10px 30px #173c3208;
   overflow: hidden;
   background: var(--sage);
   display: flex;
@@ -86,14 +99,20 @@
   justify-content: space-between;
   gap: 15px;
   padding: 13px 18px;
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
   font-size: 13px;
 }
 
 .footer {
   padding: 26px 0;
+  background: var(--ink);
+  color: #f0f5e8;
 }
+
+.footer .brand small { color: #c7d4c5; }
+.footer .monogram { color: #d8c49b; border-color: #d8c49b; }
+.footer a:focus-visible { outline-color: #d8c49b; }
 
 .footer-inner {
   display: flex;
@@ -110,8 +129,8 @@
 .footer-disclaimer {
   margin: 22px 0 0;
   padding-top: 18px;
-  border-top: 1px solid var(--line);
-  color: #657065;
+  border-top: 1px solid #ffffff26;
+  color: #c7d4c5;
   font-size: 13px;
   line-height: 1.65;
   max-width: 100%;

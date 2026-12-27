@@ -163,9 +163,6 @@
   .combo-controls {
     padding: 17px 13px;
   }
-  .total strong {
-    font-size: 31px;
-  }
   .subscription-grid {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -175,13 +172,6 @@
   }
   .plan-top h3 {
     font-size: 30px;
-  }
-  .builder-row {
-    padding: 11px 8px;
-    gap: 8px;
-  }
-  .practice-checkbox {
-    right: 8px;
   }
   .contact-dialog-inner {
     padding: 28px 22px;
@@ -206,15 +196,9 @@
     grid-column: span 2;
     height: 250px;
   }
-  .reviews-inner,.faq,.contact-grid {
+  .faq,.contact-grid {
     grid-template-columns: 1fr;
     gap: 22px;
-  }
-  .review-panel {
-    padding-left: 20px;
-  }
-  .review-panel p {
-    font-size: 24px;
   }
   .map {
     min-height: 360px;
@@ -272,9 +256,6 @@
 @media (max-width:360px) {
   .combo-controls {
     padding: 12px 9px;
-  }
-  .total strong {
-    font-size: 27px;
   }
 }
 

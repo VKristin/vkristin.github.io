@@ -3,6 +3,13 @@ https://www.pexels.com/photo/physiotherapist-working-with-customer-19388383/
 
 Other photographs were supplied in the project materials.
 
+neuro-client-correction.jpg — supplied by the client as ОВ/Базовая нейрокоррекция.jpg.
+
+Portfolio guest-*.jpg — photographs supplied in ОВ/Клиент and ОВ/гости.
+guest-NN.jpg corresponds to photo_NN_2026-12-26_15-56-15.jpg in ОВ/Клиент.
+guest-archive-NN.jpg corresponds to photo_NN_2026-10-17_21-15-34.jpg in ОВ/гости.
+Exact duplicate files from ОВ/Клиент (8 = 7, 9 = 5, 10 = 6) are displayed once. Similar but distinct photographs are retained.
+
 massage-tools.jpg — olia danilevich, Pexels License.
 https://www.pexels.com/photo/a-massage-oil-beside-wooden-sticks-9336049/
 
@@ -31,3 +38,5 @@ neuro-client-metal.jpg, neuro-client-massage.jpg, neuro-client-wood.jpg and neur
 techniques-client-pressure.jpg, techniques-client-aroma.jpg, techniques-client-oil.jpg and techniques-client-percussion.jpg — provided by the client in ОВ/Топ-техники. Third-party permissions have not been independently verified.
 massage-client-aroma.jpg, massage-client-cupping.jpg, massage-client-relax.jpg and massage-client-brooms.jpg — provided by the client in ОВ/Комплекс из разных массажных техник. Third-party permissions have not been independently verified.
 design-client-bodygraph.jpg, design-client-wheel.jpg, design-client-centers.jpg and design-client-gene-keys.jpg — provided by the client in ОВ/Дизайн Человека. Original author marks retained; third-party permissions have not been independently verified.
+individual-client-1.jpg through individual-client-4.jpg — supplied by the client in ОВ/Индвивидуальный подход; third-party permissions have not been independently verified.
+intro-personal-1.jpg through intro-personal-4.jpg — personal photographs supplied by the client in ОВ/Фото.

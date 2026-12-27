@@ -1,0 +1,13 @@
+<fieldset class="service-duration" data-service="{{id}}" data-name="{{name}}">
+  <legend class="service-legend">{{name}}</legend>
+  <div class="service-duration-row">
+    <div class="service-info">
+      <span class="service-name">{{name}}</span>
+      <button class="service-help" type="button" aria-label="Описание услуги: {{name}}" aria-describedby="service-tooltip-{{id}}"><span aria-hidden="true">?</span></button>
+      <div class="service-tooltip" id="service-tooltip-{{id}}" role="tooltip" hidden><p class="service-description">{{description}}</p></div>
+    </div>
+    <div class="duration-buttons">
+      {{options}}
+    </div>
+  </div>
+</fieldset>

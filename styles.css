@@ -3,9 +3,12 @@
 @import url('css/intro.css');
 @import url('css/about.css');
 @import url('css/practices.css');
-@import url('css/pricing.css');
-@import url('css/content.css');
-@import url('css/contacts.css');
+@import url('css/pricing.css?v=11');
+@import url('css/content.css?v=11');
+@import url('css/contacts.css?v=4');
 @import url('css/dialogs.css');
 @import url('css/motion.css');
 @import url('css/responsive.css');
+@import url('css/section-themes.css?v=13');
+@import url('css/practice-slides.css?v=6');
+@import url('css/reviews.css?v=4');
